@@ -2,28 +2,32 @@ name: Dehumidifier
 products:
   - id: 3ZXJDubQ13lNTaLT
     manufacturer: Greenwind
+  - id: 3ZXJDubQ13lNTaLT
+    manufacturer: Fohere
+    model: DEW 20LEB
 entities:
   - entity: humidifier
     class: dehumidifier
+    translation_only_key: extended
     dps:
       - id: 1
         name: switch
         type: boolean
       - id: 5
         name: mode
-        type: integer
+        type: string
         mapping:
-          - dps_val: 1
-            value: eco
-          - dps_val: 2
+          - dps_val: "0"
             value: normal
-          - dps_val: 3
-            value: boost
+          - dps_val: "1"
+            value: purify
+          - dps_val: "2"
+            value: laundry
       - id: 6
         name: humidity
         type: integer
         range:
-          min: 20
+          min: 35
           max: 80
       - id: 18
         name: current_humidity
@@ -35,6 +39,7 @@ entities:
       - id: 15
         type: bitfield
         name: sensor
+        mask: "FFBF"
         mapping:
           - dps_val: 0
             value: false
@@ -42,3 +47,25 @@ entities:
       - id: 15
         type: bitfield
         name: fault_code
+  - entity: binary_sensor
+    translation_key: tank_full
+    category: diagnostic
+    dps:
+      - id: 15
+        type: bitfield
+        name: sensor
+        mask: "40"
+        mapping:
+          - dps_val: 1
+            value: true
+          - value: false
+  - entity: button
+    name: Continuous
+    icon: "mdi:water-sync"
+    dps:
+      - id: 6
+        type: integer
+        name: button
+        mapping:
+          - dps_val: 15
+            value: true
